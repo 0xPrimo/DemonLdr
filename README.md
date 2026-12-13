@@ -4,6 +4,8 @@ A modular User-Defined Reflective Loader for Havoc Framework built with Crystal 
 
 ## Demo
 
+[demo.webm](https://github.com/user-attachments/assets/2c97fd2f-7843-47a6-9158-3f05b8c845c7)
+
 ## Setup
 
 1. Clone my fork that supports User-Defined Reflective Loader.
