@@ -1,0 +1,13 @@
+hooks:
+  stack spoofing:
+    draugr: "modules/stack_spoofing/draugr/spoof.spec"
+  
+  sleep mask:
+    xor: "modules/sleep_mask/xor/mask.spec"
+
+#  other:
+#    name: "path"
+
+transform:
+  base64: "modules/transforms/base64/base64.spec"
+  xor: "modules/transforms/xor/xor.spec"
