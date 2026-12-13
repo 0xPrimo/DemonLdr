@@ -1,88 +1,80 @@
 # DemonLdr
 
-A PoC of User-Defined Reflective Loader for Havoc Framework built with Cystal Palace.
+A modular User-Defined Reflective Loader for Havoc Framework built with Crystal Palace.
+
+## Demo
 
 ## Setup
 
-### Havoc:
-
-Clone my fork that support User-Defined Reflective Loader.
+1. Clone my fork that supports User-Defined Reflective Loader.
 ```
 git clone https://github.com/0xPrimo/Havoc.git
 cd Havoc
 ```
 
-Follow the installation [docs](https://havocframework.com/docs/installation).
-
-### User-Defined Reflective Loader:
-
-
-1. Install Crystal Palace linker by following the installation [docs](https://tradecraftgarden.org/docs.html).
-2. Start Crystal Palace server:
+2. Follow the installation [docs](https://havocframework.com/docs/installation).
+3. Install Crystal Palace linker by following the installation [docs](https://tradecraftgarden.org/docs.html).
+4. Start Crystal Palace server:
 ```sh
 cpl server
 ```
-3. Clone repo
+5. Clone repo
 ```sh
 git clone https://github.com/0xPrimo/DemonLdr.git
 cd DemonLdr
 ```
 
-4. Build
+6. Build
 ```sh
-# debug
-make x64-debug
-
-# release
-make x64
+make 
 ```
 
-4. Load `DemonLdr.py`
-
-## Hooks
-
-### Hook loader imports:
-
-Edit `loader.spec` :
+- build with docker:
 ```
-x64:
+docker build -t ubuntu-build .
+docker run --rm -v "$(pwd)":/build ubuntu-build make
+```
+
+7. Load `DemonLdr.py`
+8. A tab will appear at the top of havoc client, use it to configure the loader.
+
+### bring your own tradecraft
+
+> dprintf, __debugbreak() and x64dbg/windbg is your friend here
+
+#### hooks
+1. Read [simplehook](https://tradecraftgarden.org/simplehook.html) example documentation and use [xorhooks](https://tradecraftgarden.org/xorhooks.html) module as a template to implement your tradecraft.
+2. add name and path of your tradecraft to `config.yaml`
+```
+    other:
+        xorhooks: /path/to/xorhooks.spec
+```
+
+To hook more win32 apis add your hooking function to `hooks.c` also add it to the tradecraft spec file:
+```
+attach.x64:
     ...
-    attach "MODULE$FUNC" "_MyHook"
+    attach  "MODULE$Func"             "_spfFunc"
     ...
-```
-
-Edit `hooks.c`:
-```c
-...
-BOOL _MyHook() {
-    LOG_INFO("_MyHook called");
-    return MODULE$FUNC();
-}
-...
-```
-
-### Hook demon imports:
-
-Edit `pico.spec`:
-```
-x64:
+    
+hooks.x64:
     ...
-    addhook "MODULE$FUNC" "_MyHook"
+    addhook "MODULE$Func"
     ...
 ```
 
-Edit `hooks.c`:
-```c
-...
-BOOL _MyHook() {
-    LOG_INFO("_MyHook called");
-    return MODULE$FUNC();
-}
-...
+#### transform
+1. Read [simpletransform](https://tradecraftgarden.org/simpletransform.html) example documentation and use [xor](https://tradecraftgarden.org/xor.html) module as a template to implement your transform algorithm.
+2. add name and path of your transform algorithm to `config.yaml`
 ```
-
+    transform:
+        aes: /path/to/aes.spec
+```
 
 ## Credits:
-- https://tradecraftgarden.org/
-- https://github.com/rasta-mouse/Crystal-Kit
-- https://www.zeropointsecurity.co.uk/course/red-team-ops-ii
+- [Tradecraft Garden](https://tradecraftgarden.org/tradecraft.html)
+- [simplehook](https://tradecraftgarden.org/simplehook.html)
+- [simpletransform](https://tradecraftgarden.org/simpletransform.html)
+- [@rasta-mouse's demo](https://www.youtube.com/watch?v=QfdTA1_yxao)
+- [@rasta-mouse's crystal-kit](https://github.com/rasta-mouse/Crystal-Kit)
+- [CRTO II](https://www.zeropointsecurity.co.uk/course/red-team-ops-ii)
